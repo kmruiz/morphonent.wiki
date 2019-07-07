@@ -82,4 +82,81 @@ Now if we start webpack:
 $> yarn start
 ```
 
-and we open the browser in `http://localhost:9000/` we will see our first hello world application!
+and if we open the browser in `http://localhost:9000/` we will see our first hello world application!
+
+## Creating our first component
+
+In morphonent, components are just normal functions that return elements. An element is anything that can be eventually rendered:
+
+* a DOM tree built with the `element` function.
+* a string
+* a transition
+* an array of elements
+* a promise
+
+So let's start creating a component that will create a button and let's render it inside the body of the document:
+
+```js
+function button(text) {
+    return element('button', {}, text)
+}
+
+window.onload = () => {
+    renderOn('body', button("Hello World!"))
+}
+```
+
+However, a button that does nothing is not really useful. Let's make a button that will count the number of times it has been clicked.
+
+Let's change our button component to receive as a parameter the number of times it has been clicked and change the content as needed:
+
+```js
+function button(times) {
+    return element('button', {}, "This button has been clicked " + times + " times")
+}
+
+window.onload = () => {
+    renderOn('body', button(0))
+}
+```
+
+Now, let's add an event handler to the button. Event handlers are named like DOM event handlers, so you won't need to learn anything new nor remember special conventions. If you want to handle a click, `onclick` is your event handler.
+
+In morphonent, components do not mutate when they receive new events. What they suffer is a transformation: they become other components. The other component can be of any type. Let's see an example, so it's more clear:
+
+```js
+function button(times) {
+    return element('button', { onclick: () => button(times + 1) }, "This button has been clicked " + times + " times")
+}
+```
+
+Now if you click on the button you will see how the counter increases. As mentioned before, components do not mutate but become other components. What you actually do is, whenever there is a change (usually triggered by DOM events, but there are other ways) the event handler will return the new component that will be rendered. It doesn't need to be the same component to work.
+
+Let's make a bit more complex change. When we arrive to 10 clicks, we will show a game over message. Let's start with our game over component:
+
+```js
+function gameOver() {
+    return element('h1', { }, 'Game over! You won!')
+}
+```
+
+This component is still not used, but it's define. Let's change our button so it transforms to this gameOver component when we click 10 times:
+
+```js
+function button(times) {
+    function onclick() {
+        if (times + 1 === 10) {
+            return gameOver()
+        } else {
+            return button(times + 1)
+        }
+    }
+
+    return element('button', { onclick }, "This button has been clicked " + times + " times")
+}
+```
+
+Now, if you play a bit with the button and click 10 times, it will become a gameOver component!
+
+> **Fun Fact**: Event handlers are also components, as they are functions that receive parameters 
+> (the event that happened) and return an element. 
