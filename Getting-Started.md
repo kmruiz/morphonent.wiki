@@ -216,5 +216,5 @@ window.onload = () => {
 
 ## Next Steps
 
-* [Asynchronous components and transitions](../Asynchronous-Components-And-Transitions)
-* [Microfrontends](../Microfrontends)
+* [Asynchronous components and transitions](./Asynchronous-Components-And-Transitions)
+* [Microfrontends](./Microfrontends)
