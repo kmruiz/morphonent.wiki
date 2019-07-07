@@ -106,6 +106,8 @@ window.onload = () => {
 }
 ```
 
+## Interacting with components
+
 However, a button that does nothing is not really useful. Let's make a button that will count the number of times it has been clicked.
 
 Let's change our button component to receive as a parameter the number of times it has been clicked and change the content as needed:
