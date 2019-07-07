@@ -14,13 +14,14 @@ $> cd my-awesome-app
 $> yarn init
 ```
 
-We are going to need webpack, so let's install it.
+We are going to need webpack and morphonent, so let's install both of them.
 
 ```sh
 $> yarn add -D webpack webpack-cli webpack-dev-server
+$> yarn add morphonent
 ```
 
-We are going to assume some basic configuration so we can move forward. Create a file named webpack.config.js and paste the following configuration:
+We are going to assume some basic configuration so we can move forward. Create a file named `webpack.config.js` and paste the following configuration:
 
 ```js
 var path = require('path');
@@ -37,3 +38,48 @@ module.exports = {
   }
 };
 ```
+
+Open your `package.json` and add the following scripts:
+
+```js
+"scripts": {
+...
+    "build": "webpack --config webpack.config.js",
+    "start": "webpack-dev-server --config webpack.config.js"
+...  
+},
+```
+
+Create a folder named `dist` and add the following `index.html` file inside:
+
+```html
+<html>
+    <head>
+        <script src="main.js"></script>
+    </head>
+    <body>
+    </body>
+</html>
+```
+
+*webpack* will be compiling the file located at `app/index.js` so let's create it with a simple skeleton:
+
+```js
+import { renderOn, element } from 'morphonent'
+
+function helloWorld() {
+    return element('div', {}, 'Hello World!')
+}
+
+window.onload = () => {
+    renderOn('body', helloWorld)
+}
+```
+
+Now if we start webpack:
+
+```sh
+$> yarn start
+```
+
+and we open the browser in `http://localhost:9000/` we will see our first hello world application!
