@@ -138,7 +138,7 @@ Let's make a bit more complex change. When we arrive to 10 clicks, we will show 
 
 ```js
 function gameOver() {
-    return element('h1', { }, 'Game over! You won!')
+    return element('h1', { style: 'color: blue' }, 'Game over! You won!')
 }
 ```
 
@@ -162,3 +162,59 @@ Now, if you play a bit with the button and click 10 times, it will become a game
 
 > **Fun Fact**: Event handlers are also components, as they are functions that receive parameters 
 > (the event that happened) and return an element. 
+
+## Composing components
+
+Because components are functions, you can compose them to create bigger components easily. When we compose components, however, we can differentiate two types of components:
+
+* **Root component** acts as the parent and accountant to render all other components. Event handlers results will be applied at this level. For example, if a subcomponent receives an event handler and returns a new component, the component will be replaced at the root component level, not at the subcomponent level.
+* **Subcomponents** are tied to the root component.
+
+Let's create a simple application that will log whatever we tell to it. Let's start with the log itself. It will be a function that, given an array of objects `{ when: Date, text: String }` will render a HTML list.
+
+```js
+function log(items) {
+    return element("ul", {}, items.map(
+        item => element("li", {}, "[" + item.when + "] " + item.text)
+    ))
+}
+```
+
+Now let's create a component that will be used to add new items to the log. It will consist of an input text and a button.
+
+```js
+function logger(currentLog, { logAdded, logChanged }) {
+    return element("div", {},
+        element("input", { type: "text", value: currentLog, onchange: (event) => logChanged(event.target.value) }),
+        element("button", { onclick: () => logAdded({ when: new Date(), text: currentLog }) }, "Add Log")
+    )
+}
+```
+
+This component needs two event handlers:
+
+* **logAdded**. When we click on the button, we need to add a new log.
+* **logChanged**. When we change the content of the input, we will be storing the information.
+
+Now we need a root component that will:
+
+* Set up event handlers
+* Render the logger and the log components
+
+```js
+function application(currentLog, logs) {
+    return [
+        logger(currentLog, { logAdded: (log) => application("", logs.concat(log)), logChanged: (log) => application(log, logs) }),
+        log(logs)
+    ]
+}
+
+window.onload = () => {
+    renderOn('body', application('', []))
+}
+```
+
+## Next Steps
+
+* [Asynchronous components and transitions](/wiki/Asynchronous-Components-And-Transitions)
+* [Microfrontends](/wiki/Microfrontends)
