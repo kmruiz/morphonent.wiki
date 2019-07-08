@@ -1,5 +1,3 @@
-# Work in progress
-
 Asynchronous components enable applications to retrieve big amounts of data or process important amounts of work without blocking user interactions. Luckily, most frameworks nowadays support some kind of asynchronous processing of work. However, most of the frameworks follow an imperative approach that promotes side-effects that are usually hard to test.
 
 The approach of morphonent is to allow any component to be rendered asynchronously without blocking other components. This allows some subtle patterns that are really powerful for designing applications:
@@ -80,3 +78,6 @@ function sayHelloWorld() {
 }
 ```
 
+## Next Steps
+
+* [Microfrontends](Microfrontends)
