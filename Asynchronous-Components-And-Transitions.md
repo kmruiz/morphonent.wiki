@@ -64,7 +64,7 @@ As you can see, at the beginning, we will see the 'loading text', but when the p
 
 However, there are some design decisions that limit how transitions work:
 
-1. A transition can only be done between a synchronous component and a asynchronous one. It means that the first parameter needs to be an component, and the second one a promise of an component. The main reason to disallow both components to be asynchronous is order of fulfillment. Two promises are not guaranteed to finish in order, so transitions could break.
+1. A transition can only be done between a synchronous component and a asynchronous one. It means that the first parameter needs to be a component, and the second one a promise of a component. The main reason to disallow both components to be asynchronous is the order of fulfillment. Two promises are not guaranteed to finish in order, so transitions could break.
 
 2. Transitions can only be done between two components, not multiple. Because of the same reason stated above and simplicity. However, you could use Promise.all to render when all data has been gathered, like in the following example:
 
