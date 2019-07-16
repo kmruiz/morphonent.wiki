@@ -142,7 +142,7 @@ function gameOver() {
 }
 ```
 
-This component is still not used, but it's define. Let's change our button so it transforms to this gameOver component when we click 10 times:
+This component is still not used, but it's defined. Let's change our button so it transforms to this gameOver component when after clicking the 10th time:
 
 ```js
 function button(times) {
