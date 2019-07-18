@@ -82,3 +82,8 @@ And the HTML to make it work:
 
 **This assumes that you have the setup found in the [Getting Started](./Getting-Started) tutorial.**
 
+## Wrap Up
+
+* To listen to events sent by foreign microfrontends, use listeningTo.
+* To emit events to other microfrontends, use dispatch.
+* Microfrontends should have only one responsibility.
